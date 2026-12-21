@@ -98,6 +98,18 @@ detail.
 > nested AC1/AC2 slot data. This card's numbers are only as fresh as the integration's
 > ~60s HTTP poll cycle. Values lag up to a minute.
 
+### Energy Stats Card (`jackery-energy-stats-card`)
+
+Daily energy summary card complementing the REST statistics endpoints added in
+[turmacar/jackery-homeassistant#6](https://github.com/turmacar/jackery-homeassistant/pull/6).
+
+**Features:**
+- Today's energy tiles: Solar generation, Home consumption, Grid consumption, and Battery discharging (auto-scales `Wh` to `kWh`)
+- Proportional horizontal **Source Mix** bar (Solar / Battery / Grid)
+- Carbon reduction chips (CO2 saved, coal saved, trees equivalent, solar kWh total)
+- Grid outage/cutoff badge showing outage count and total duration
+- Auto-discovers entities by suffix or accepts `device_prefix` / explicit entity overrides; each section degrades gracefully if missing
+
 ## Installation
 
 ### HACS (Recommended)
@@ -186,6 +198,24 @@ type: custom:jackery-schedule-heatmap
 #   - entity: schedule.morning_discount
 #     label: Discount
 #     color: "rgba(33, 150, 243, 0.25)"
+```
+
+### Energy Stats Card
+
+```yaml
+type: custom:jackery-energy-stats-card
+# title: Energy Summary                       # optional
+# device_prefix: smart_transfer_switch        # optional, auto-discovered
+# solar_entity: sensor.jackery_solar_today    # optional explicit overrides
+# home_entity: sensor.jackery_home_today
+# grid_entity: sensor.jackery_grid_today
+# discharge_entity: sensor.jackery_discharge_today
+# co2_entity: sensor.jackery_co2_reduction
+# coal_entity: sensor.jackery_coal_saved
+# trees_entity: sensor.jackery_trees_equivalent
+# carbon_solar_entity: sensor.jackery_carbon_solar
+# cutoff_count_entity: sensor.jackery_grid_outages_today
+# cutoff_duration_entity: sensor.jackery_grid_outage_duration_today
 ```
 
 ## Prerequisites

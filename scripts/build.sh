@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 
 VERSION=$(cat VERSION)
 OUT=dist/jackery-lovelace-cards.js
-CARDS="jackery-ts-plan-card.js jackery-circuit-panel.js jackery-schedule-heatmap.js jackery-power-status-card.js jackery-battery-pack-card.js jackery-portable-card.js"
+CARDS="jackery-ts-plan-card.js jackery-circuit-panel.js jackery-schedule-heatmap.js jackery-power-status-card.js jackery-battery-pack-card.js jackery-portable-card.js jackery-energy-stats-card.js"
 
 mkdir -p dist
 {

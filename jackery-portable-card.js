@@ -219,8 +219,10 @@ class JackeryPortableCard extends HTMLElement {
       this._entity("sensor", "battery_status"),
       this._entity("sensor", "output_power"),
       this._entity("sensor", "total_input_power"),
+      this._entity("sensor", "input_power"),
       this._entity("sensor", "ac_input_power"),
       this._entity("sensor", "dc_input_power"),
+      this._entity("sensor", "solar_panel_input_power"),
       this._entity("sensor", "ac_power_solar_panel"),
       this._entity("sensor", "remaining_output_time"),
       this._entity("sensor", "time_to_full"),
@@ -313,11 +315,15 @@ class JackeryPortableCard extends HTMLElement {
     const battery = this._num(this._entity("sensor", "remaining_battery"));
     const status = this._text(this._entity("sensor", "battery_status"));
     const charging = status === "Charging";
-    const inputPower = this._num(this._entity("sensor", "total_input_power"));
+    const inputPower =
+      this._num(this._entity("sensor", "input_power")) ??
+      this._num(this._entity("sensor", "total_input_power"));
     const outputPower = this._num(this._entity("sensor", "output_power"));
     const acIn = this._num(this._entity("sensor", "ac_input_power"));
     const dcIn = this._num(this._entity("sensor", "dc_input_power"));
-    const solarIn = this._num(this._entity("sensor", "ac_power_solar_panel"));
+    const solarIn =
+      this._num(this._entity("sensor", "solar_panel_input_power")) ??
+      this._num(this._entity("sensor", "ac_power_solar_panel"));
     const runtime = this._fmtHours(this._num(this._entity("sensor", "remaining_output_time")));
     const timeToFull = this._fmtHours(this._num(this._entity("sensor", "time_to_full")));
     const temp = this._num(this._entity("sensor", "battery_temperature"));

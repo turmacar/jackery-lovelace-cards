@@ -109,14 +109,26 @@ class JackeryPowerStatusCard extends HTMLElement {
 
   _getSolarPrefix() {
     if (this._config.solar_device_prefix) return this._config.solar_device_prefix;
-    const match = this._findEntity("_ac_power_solar_panel", "sensor");
-    return match ? match.slice("sensor.".length, -"_ac_power_solar_panel".length) : null;
+    for (const suffix of ["_solar_panel_input_power", "_ac_power_solar_panel"]) {
+      const match = this._findEntity(suffix, "sensor");
+      if (match) return match.slice("sensor.".length, -suffix.length);
+    }
+    return null;
   }
 
   // With several portables, state order decides _findEntity's pick, so total them all
   _solarPowerEntities() {
     if (!this._hass) return [];
-    if (this._config.solar_device_prefix) return [`sensor.${this._config.solar_device_prefix}_ac_power_solar_panel`];
+    if (this._config.solar_device_prefix) {
+      const prefix = `sensor.${this._config.solar_device_prefix}`;
+      const modern = `${prefix}_solar_panel_input_power`;
+      if (this._hass.states[modern]) return [modern];
+      return [`${prefix}_ac_power_solar_panel`];
+    }
+    const modernMatches = Object.keys(this._hass.states).filter(
+      (k) => k.startsWith("sensor.") && k.endsWith("_solar_panel_input_power")
+    );
+    if (modernMatches.length) return modernMatches;
     return Object.keys(this._hass.states).filter(
       (k) => k.startsWith("sensor.") && k.endsWith("_ac_power_solar_panel")
     );
